@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Kamal 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────────
+   RESET & ROOT
+───────────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --pink:    #ff6baa;
+  --hot:     #ff3d85;
+  --rose:    #e8005a;
+  --soft:    #ffd6e8;
+  --blush:   #fff0f6;
+  --deep:    #8b1a4a;
+  --cream:   #fffaf7;
+  --gold:    #f5c842;
+  --text:    #5a1a3a;
+  --white:   #ffffff;
+}
+
+html, body {
+  width:100%; height:100%;
+  overflow:hidden;
+  font-family:'Quicksand', sans-serif;
+  background: linear-gradient(160deg,#ffe4f0 0%,#ffd6e8 40%,#ffb3d1 100%);
+  cursor: default;
+}
+
+/* ─────────────────────────────────────────
+   BACKGROUND GRADIENT BLOB
+───────────────────────────────────────── */
+.bg {
+  position:fixed; inset:0; z-index:0;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(255,214,232,.85) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 85%, rgba(255,179,209,.85) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 50%, rgba(255,240,246,.6)  0%, transparent 70%),
+    linear-gradient(160deg,#ffe4f0 0%,#ffd6e8 50%,#ffb3d1 100%);
+  pointer-events:none;
+}
+
+/* ─────────────────────────────────────────
+   BALLOONS
+───────────────────────────────────────── */
+#balloons {
+  position:fixed; inset:0; z-index:1; pointer-events:none;
+}
+.balloon {
+  position:absolute;
+  width:52px; height:64px;
+  border-radius:50% 50% 50% 50% / 55% 55% 45% 45%;
+  animation: floatBalloon var(--spd) ease-in-out infinite;
+  box-shadow: inset -6px -8px 14px rgba(0,0,0,.12), inset 5px 5px 10px rgba(255,255,255,.35);
+}
+.balloon::after {
+  content:'';
+  position:absolute; bottom:-22px; left:50%;
+  transform:translateX(-50%);
+  width:1.5px; height:24px;
+  background:rgba(0,0,0,.18);
+}
+.balloon::before {
+  content:'';
+  position:absolute; bottom:-4px; left:50%;
+  transform:translateX(-50%);
+  border-left:5px solid transparent;
+  border-right:5px solid transparent;
+  border-top:7px solid var(--bclr);
+}
+@keyframes floatBalloon {
+  0%   { transform:translateY(0)   rotate(-4deg); }
+  50%  { transform:translateY(-20px) rotate(4deg); }
+  100% { transform:translateY(0)   rotate(-4deg); }
+}
+
+/* ─────────────────────────────────────────
+   PAGES
+───────────────────────────────────────── */
+.page {
+  position:fixed; inset:0;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  z-index:10;
+  transition: opacity .85s ease, transform .85s cubic-bezier(.22,1,.36,1);
+  padding: 20px;
+}
+.page.hidden  { opacity:0; pointer-events:none; transform:scale(1.05) translateY(20px); }
+.page.active  { opacity:1; pointer-events:all;  transform:scale(1) translateY(0); }
+.page.exit    { opacity:0; pointer-events:none; transform:scale(.95) translateY(-20px); }
+
+/* Page 3 overrides — needs to scroll */
+#page3 {
+  display: block;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0;
+}
+
+/* ─────────────────────────────────────────
+   SHARED ANIMATIONS
+───────────────────────────────────────── */
+@keyframes fadeDown {
+  from { opacity:0; transform:translateY(-22px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(26px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes popIn {
+  from { opacity:0; transform:scale(.5) rotate(-10deg); }
+  to   { opacity:1; transform:scale(1)  rotate(0deg); }
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position:-200% 0; }
+}
+@keyframes breathe {
+  0%,100% { transform:scale(1); }
+  50%      { transform:scale(1.06); }
+}
+@keyframes heartbeat {
+  0%,100% { transform:scale(1); }
+  14%      { transform:scale(1.15); }
+  28%      { transform:scale(1); }
+  42%      { transform:scale(1.1); }
+}
+
+/* ─────────────────────────────────────────
+   PAGE 1 — CAKE
+───────────────────────────────────────── */
+#page1 {}
+
+.p1-label {
+  font-family:'Quicksand', sans-serif;
+  font-size:.65rem; font-weight:600;
+  letter-spacing:.28em; text-transform:uppercase;
+  color:var(--hot);
+  border:1px solid rgba(255,61,133,.3);
+  padding:5px 16px; border-radius:20px;
+  margin-bottom:16px;
+  animation: fadeDown .7s .1s both;
+  background:rgba(255,255,255,.45);
+}
+
+.p1-title {
+  font-family:'Dancing Script', cursive;
+  font-size: clamp(2.4rem, 8vw, 3.8rem);
+  font-weight:700;
+  background: linear-gradient(135deg, var(--hot) 0%, #d6006b 50%, var(--gold) 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+  line-height:1.15;
+  animation: fadeDown .7s .25s both;
+  text-align:center;
+}
+
+.p1-sub {
+  font-family:'Playfair Display', serif;
+  font-style:italic;
+  font-size:clamp(.85rem, 2.5vw, 1rem);
+  color:var(--deep); opacity:.65;
+  margin-top:4px; margin-bottom:24px;
+  animation: fadeDown .7s .4s both;
+  text-align:center;
+}
+
+/* CAKE */
+.cake-wrap {
+  position:relative;
+  animation: popIn .8s .5s cubic-bezier(.34,1.56,.64,1) both;
+  margin-bottom:24px;
+  filter: drop-shadow(0 12px 30px rgba(255,61,133,.25));
+}
+
+/* flames */
+.flame-g {
+  transform-origin: 50% 100%;
+  animation: flicker .4s ease-in-out infinite alternate;
+}
+.flame-g:nth-child(1) { animation-duration:.38s; }
+.flame-g:nth-child(2) { animation-duration:.48s; animation-delay:.08s; }
+.flame-g:nth-child(3) { animation-duration:.42s; animation-delay:.04s; }
+@keyframes flicker {
+  0%   { transform:scaleX(1)    scaleY(1)    rotate(-4deg); }
+  100% { transform:scaleX(.82)  scaleY(1.18) rotate(4deg);  }
+}
+.flame-g.blown {
+  animation: blowOut .5s forwards !important;
+}
+@keyframes blowOut {
+  0%   { opacity:1; transform:scale(1); }
+  50%  { transform:scale(1.6, .2) translateX(18px); opacity:.6; }
+  100% { opacity:0; transform:scale(0); }
+}
+
+/* BLOW button */
+.blow-btn {
+  background: linear-gradient(135deg, var(--hot), var(--rose));
+  color:#fff; border:none;
+  border-radius:50px;
+  padding:15px 50px;
+  font-family:'Quicksand', sans-serif;
+  font-weight:700; font-size:1.1rem;
+  letter-spacing:.1em;
+  cursor:pointer;
+  box-shadow: 0 8px 30px rgba(255,61,133,.45);
+  transition: transform .2s, box-shadow .2s;
+  animation: fadeUp .7s .9s both;
+  position:relative; z-index:2;
+}
+.blow-btn:hover { transform:translateY(-4px); box-shadow:0 16px 36px rgba(255,61,133,.55); }
+.blow-btn:active { transform:scale(.96); }
+.blow-btn:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+
+/* ─────────────────────────────────────────
+   PAGE 2 — GIFT
+───────────────────────────────────────── */
+.p2-title {
+  font-family:'Dancing Script', cursive;
+  font-size:clamp(2rem, 7vw, 3rem);
+  font-weight:700;
+  color:var(--hot);
+  text-align:center;
+  margin-bottom:6px;
+  animation: fadeDown .8s both;
+  text-shadow:0 2px 16px rgba(255,61,133,.2);
+}
+.p2-sub {
+  font-family:'Playfair Display', serif;
+  font-style:italic;
+  font-size:clamp(.85rem,2.5vw,1rem);
+  color:var(--deep); opacity:.6;
+  text-align:center;
+  margin-bottom:28px;
+  animation: fadeDown .8s .2s both;
+}
+
+.gift-wrap {
+  position:relative;
+  animation: popIn .8s .3s cubic-bezier(.34,1.56,.64,1) both;
+  margin-bottom:28px;
+  filter: drop-shadow(0 14px 34px rgba(255,61,133,.3));
+  cursor:pointer;
+}
+.gift-lid-g {
+  transition: transform .7s cubic-bezier(.34,1.56,.64,1), opacity .5s ease;
+}
+.gift-lid-g.open {
+  transform: translateY(-90px) rotate(-20deg) !important;
+  opacity:0 !important;
+}
+
+.open-btn {
+  background: linear-gradient(135deg, var(--pink), var(--hot));
+  color:#fff; border:none;
+  border-radius:50px;
+  padding:15px 48px;
+  font-family:'Quicksand', sans-serif;
+  font-weight:700; font-size:1.05rem;
+  letter-spacing:.08em;
+  cursor:pointer;
+  box-shadow:0 8px 28px rgba(255,61,133,.4);
+  transition:transform .2s, box-shadow .2s;
+  animation: fadeUp .8s .6s both;
+}
+.open-btn:hover { transform:translateY(-4px); box-shadow:0 14px 34px rgba(255,61,133,.5); }
+.open-btn:active { transform:scale(.96); }
+.open-btn:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+
+/* ─────────────────────────────────────────
+   PAGE 3 — LETTER
+───────────────────────────────────────── */
+
+/* Scrollbar for page3 */
+#page3::-webkit-scrollbar { width:5px; }
+#page3::-webkit-scrollbar-track { background:transparent; }
+#page3::-webkit-scrollbar-thumb { background:rgba(255,107,170,.35); border-radius:3px; }
+
+/* Inner centering wrapper */
+#page3 > .letter-card {
+  margin: 28px auto 50px;
+}
+
+.letter-card {
+  background: var(--cream);
+  border:1.5px solid rgba(255,107,170,.2);
+  border-radius:24px;
+  max-width:620px; width:100%;
+  padding: clamp(28px, 5vw, 52px) clamp(22px, 5vw, 48px);
+  box-shadow:
+    0 24px 64px rgba(255,61,133,.14),
+    0 4px 16px rgba(255,61,133,.08),
+    inset 0 1px 0 rgba(255,255,255,.9);
+  position:relative; overflow:visible;
+  animation: letterReveal .9s both;
+}
+.letter-card::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:5px;
+  background: linear-gradient(90deg, var(--pink), var(--hot), var(--gold), var(--hot), var(--pink));
+  background-size:200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+.letter-card::after {
+  content:'';
+  position:absolute; inset:0;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(255,214,232,.3) 0%, transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(245,200,66,.08) 0%, transparent 40%);
+  pointer-events:none;
+}
+@keyframes letterReveal {
+  from { opacity:0; transform:scale(.93) translateY(32px); }
+  to   { opacity:1; transform:scale(1)   translateY(0); }
+}
+
+.letter-petals {
+  text-align:center;
+  font-size:1.6rem;
+  margin-bottom:16px;
+  animation: heartbeat 2s ease-in-out infinite;
+}
+.letter-head {
+  font-family:'Dancing Script', cursive;
+  font-size:clamp(1.8rem, 6vw, 2.6rem);
+  font-weight:700;
+  color:var(--hot);
+  text-align:center;
+  margin-bottom:22px;
+  line-height:1.2;
+  text-shadow:0 2px 12px rgba(255,61,133,.2);
+}
+.letter-divider {
+  display:flex; align-items:center; gap:12px;
+  margin-bottom:24px;
+}
+.letter-divider-line {
+  flex:1; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(255,61,133,.25), transparent);
+}
+.letter-divider span { color:var(--gold); font-size:.95rem; }
+
+.letter-body {
+  font-family:'Playfair Display', serif;
+  font-size:clamp(.88rem, 2.3vw, 1rem);
+  color:#4a1a2e;
+  line-height:2;
+  text-align:center;
+  position:relative; z-index:1;
+}
+.letter-body .hl {
+  color:var(--hot); font-style:normal; font-weight:700;
+}
+.letter-body .gold {
+  color:#c09000; font-style:normal; font-weight:700;
+}
+
+.letter-sign {
+  font-family:'Dancing Script', cursive;
+  font-size:clamp(1.3rem, 4.5vw, 1.8rem);
+  color:var(--hot);
+  text-align:center;
+  margin-top:28px;
+  line-height:1.6;
+  position:relative; z-index:1;
+}
+.letter-sign small {
+  display:block;
+  font-size:.7em; opacity:.65;
+  font-family:'Quicksand', sans-serif;
+  letter-spacing:.1em;
+}
+
+/* ─────────────────────────────────────────
+   CONFETTI PARTICLES
+───────────────────────────────────────── */
+.conf {
+  position:fixed;
+  width:8px; height:8px;
+  border-radius:2px;
+  pointer-events:none;
+  z-index:500;
+  animation: confFly var(--cd) ease-out forwards;
+}
+@keyframes confFly {
+  0%   { opacity:1; transform:translate(0,0) rotate(0deg) scale(1); }
+  100% { opacity:0; transform:translate(var(--cx), var(--cy)) rotate(720deg) scale(.3); }
+}
+
+/* ─────────────────────────────────────────
+   PETAL RAIN
+───────────────────────────────────────── */
+.petal {
+  position:fixed;
+  top:-40px;
+  font-size:1.1rem;
+  pointer-events:none;
+  z-index:400;
+  animation: petalFall var(--pd) linear forwards;
+}
+@keyframes petalFall {
+  0%   { opacity:0;   transform:translateY(-10px) rotate(0deg) translateX(0); }
+  10%  { opacity:1; }
+  90%  { opacity:.7; }
+  100% { opacity:0;   transform:translateY(110vh) rotate(540deg) translateX(var(--px)); }
+}
+
+/* ─────────────────────────────────────────
+   SPARKLE OVERLAY
+───────────────────────────────────────── */
+.sparkle {
+  position:fixed;
+  pointer-events:none;
+  z-index:450;
+  animation: sparkPop 1.4s ease-out forwards;
+  font-size:1.1rem;
+}
+@keyframes sparkPop {
+  0%   { opacity:0; transform:scale(0)   translateY(0); }
+  35%  { opacity:1; transform:scale(1.4) translateY(-8px); }
+  100% { opacity:0; transform:scale(.5)  translateY(-30px); }
+}
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<!-- ══════════════════════════════════════
+     BALLOONS (always visible background)
+══════════════════════════════════════ -->
+<div id="balloons"></div>
+
+<!-- ══════════════════════════════════════
+     PAGE 1 — BIRTHDAY CAKE
+══════════════════════════════════════ -->
+<div class="page active" id="page1">
+
+  <div class="p1-label">✦ May 31, 2026 ✦</div>
+  <div class="p1-title">Happy Birthday, Kamal!</div>
+  <div class="p1-sub">You are finally 18 🌸 Make a wish…</div>
+
+  <!-- CAKE SVG -->
+  <div class="cake-wrap">
+    <svg id="cakeSVG" width="240" height="255" viewBox="0 0 240 255" xmlns="http://www.w3.org/2000/svg">
+
+      <!-- ── CANDLES ── -->
+      <!-- Candle 1 (left) -->
+      <rect x="62" y="68" width="16" height="38" rx="4" fill="#ff85b3"/>
+      <rect x="62" y="68" width="16" height="10" rx="4" fill="#ffb3d1"/>
+      <g class="flame-g" id="f1">
+        <ellipse cx="70" cy="57" rx="5.5" ry="10" fill="#f5c842" opacity=".95"/>
+        <ellipse cx="70" cy="61" rx="3.2" ry="6"  fill="#ff9900" opacity=".85"/>
+        <ellipse cx="70" cy="65" rx="1.8" ry="3"  fill="#fff"    opacity=".7"/>
+      </g>
+
+      <!-- Candle 2 (center) -->
+      <rect x="112" y="60" width="16" height="44" rx="4" fill="#ff6baa"/>
+      <rect x="112" y="60" width="16" height="10" rx="4" fill="#ff9fcb"/>
+      <g class="flame-g" id="f2">
+        <ellipse cx="120" cy="48" rx="6"   ry="11" fill="#f5c842" opacity=".95"/>
+        <ellipse cx="120" cy="53" rx="3.5" ry="6.5" fill="#ff9900" opacity=".85"/>
+        <ellipse cx="120" cy="57" rx="2"   ry="3.5" fill="#fff"    opacity=".7"/>
+      </g>
+
+      <!-- Candle 3 (right) -->
+      <rect x="162" y="68" width="16" height="38" rx="4" fill="#ff85b3"/>
+      <rect x="162" y="68" width="16" height="10" rx="4" fill="#ffb3d1"/>
+      <g class="flame-g" id="f3">
+        <ellipse cx="170" cy="57" rx="5.5" ry="10" fill="#f5c842" opacity=".95"/>
+        <ellipse cx="170" cy="61" rx="3.2" ry="6"  fill="#ff9900" opacity=".85"/>
+        <ellipse cx="170" cy="65" rx="1.8" ry="3"  fill="#fff"    opacity=".7"/>
+      </g>
+
+      <!-- ── TOP TIER ── -->
+      <rect x="52" y="103" width="136" height="50" rx="12" fill="#ff85b3"/>
+      <!-- frosting top of tier -->
+      <rect x="52" y="103" width="136" height="16" rx="12" fill="#ffb3d1"/>
+      <!-- drip detail -->
+      <path d="M64,119 Q70,130 77,119 Q84,130 91,119 Q98,130 105,119 Q112,130 119,119 Q126,130 133,119 Q140,130 147,119 Q154,130 161,119 Q168,130 175,119"
+            stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".7"/>
+      <!-- dots on tier -->
+      <circle cx="82"  cy="133" r="4.5" fill="white" opacity=".55"/>
+      <circle cx="120" cy="129" r="5.5" fill="white" opacity=".5"/>
+      <circle cx="158" cy="133" r="4.5" fill="white" opacity=".55"/>
+      <text x="100" y="148" font-size="13" fill="white" opacity=".5" font-family="sans-serif">♥</text>
+      <text x="128" y="144" font-size="13" fill="white" opacity=".5" font-family="sans-serif">♥</text>
+
+      <!-- ── BOTTOM TIER ── -->
+      <rect x="28" y="153" width="184" height="72" rx="14" fill="#ff6baa"/>
+      <!-- frosting top -->
+      <rect x="28" y="153" width="184" height="18" rx="14" fill="#ff9fcb"/>
+      <!-- drip detail -->
+      <path d="M42,171 Q50,185 58,171 Q66,185 74,171 Q82,185 90,171 Q98,185 106,171 Q114,185 122,171 Q130,185 138,171 Q146,185 154,171 Q162,185 170,171 Q178,185 186,171 Q194,185 200,171"
+            stroke="white" stroke-width="4" fill="none" stroke-linecap="round" opacity=".65"/>
+      <!-- hearts on bottom tier -->
+      <text x="52"  y="208" font-size="16" fill="white" opacity=".55" font-family="sans-serif">♥</text>
+      <text x="98"  y="202" font-size="20" fill="white" opacity=".5"  font-family="sans-serif">♥</text>
+      <text x="152" y="208" font-size="16" fill="white" opacity=".55" font-family="sans-serif">♥</text>
+      <text x="105" y="215" font-size="12" fill="white" opacity=".4"  font-family="sans-serif">18</text>
+
+      <!-- ── PLATE ── -->
+      <ellipse cx="120" cy="227" rx="100" ry="12" fill="#e05090" opacity=".3"/>
+      <ellipse cx="120" cy="227" rx="86"  ry="8"  fill="white"   opacity=".2"/>
+    </svg>
+  </div>
+
+  <button class="blow-btn" id="blowBtn">🕯️ &nbsp;BLOW</button>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 2 — GIFT BOX
+══════════════════════════════════════ -->
+<div class="page hidden" id="page2">
+
+  <div class="p2-title">🎁 Time for Your Gift!</div>
+  <div class="p2-sub">Something very special is waiting for you, Kamal…</div>
+
+  <!-- GIFT SVG -->
+  <div class="gift-wrap" id="giftWrap">
+    <svg width="220" height="230" viewBox="0 0 220 230" xmlns="http://www.w3.org/2000/svg">
+
+      <!-- BOX BODY -->
+      <rect x="18" y="110" width="184" height="110" rx="10" fill="#ff6baa"/>
+      <linearGradient id="boxShade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="white" stop-opacity=".18"/>
+        <stop offset="100%" stop-color="black" stop-opacity=".1"/>
+      </linearGradient>
+      <rect x="18" y="110" width="184" height="110" rx="10" fill="url(#boxShade)"/>
+
+      <!-- Ribbon vertical on body -->
+      <rect x="97" y="110" width="26" height="110" fill="#ff3d85" opacity=".65"/>
+      <!-- Ribbon horizontal on body -->
+      <rect x="18" y="155" width="184" height="22" fill="#ff3d85" opacity=".65"/>
+
+      <!-- Box decorations -->
+      <circle cx="55"  cy="170" r="6"  fill="white" opacity=".3"/>
+      <circle cx="55"  cy="200" r="4"  fill="white" opacity=".25"/>
+      <circle cx="165" cy="175" r="5"  fill="white" opacity=".3"/>
+      <circle cx="165" cy="198" r="4"  fill="white" opacity=".25"/>
+      <text x="44"  y="190" font-size="14" fill="white" opacity=".4" font-family="sans-serif">✦</text>
+      <text x="155" y="215" font-size="12" fill="white" opacity=".4" font-family="sans-serif">✦</text>
+
+      <!-- LID GROUP -->
+      <g class="gift-lid-g" id="giftLidG">
+        <!-- lid box -->
+        <rect x="8" y="78" width="204" height="40" rx="10" fill="#ff85b3"/>
+        <linearGradient id="lidShade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="white" stop-opacity=".28"/>
+          <stop offset="100%" stop-color="black" stop-opacity=".06"/>
+        </linearGradient>
+        <rect x="8" y="78" width="204" height="40" rx="10" fill="url(#lidShade)"/>
+        <!-- lid ribbon -->
+        <rect x="93" y="78" width="34" height="40" fill="#ff3d85" opacity=".6"/>
+
+        <!-- BOW left loop -->
+        <ellipse cx="82"  cy="74" rx="30" ry="18" fill="#ff3d85" transform="rotate(-28 82 74)"/>
+        <ellipse cx="82"  cy="74" rx="20" ry="12" fill="#ff6baa" transform="rotate(-28 82 74)"/>
+        <!-- BOW right loop -->
+        <ellipse cx="138" cy="74" rx="30" ry="18" fill="#ff3d85" transform="rotate(28 138 74)"/>
+        <ellipse cx="138" cy="74" rx="20" ry="12" fill="#ff6baa" transform="rotate(28 138 74)"/>
+        <!-- BOW center knot -->
+        <ellipse cx="110" cy="76" rx="14" ry="11" fill="#ff3d85"/>
+        <ellipse cx="110" cy="76" rx="8"  ry="7"  fill="#ff85b3"/>
+      </g>
+
+    </svg>
+  </div>
+
+  <button class="open-btn" id="openBtn">🎀 &nbsp;Open the Gift</button>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 3 — LOVE LETTER
+══════════════════════════════════════ -->
+<div class="page hidden" id="page3">
+  <div class="letter-card">
+    <div class="letter-petals">💕 &nbsp;💖 &nbsp;💕</div>
+
+    <div class="letter-head">Happy Birthday, Kamal 🌸</div>
+
+    <div class="letter-divider">
+      <div class="letter-divider-line"></div>
+      <span>✦</span>
+      <div class="letter-divider-line"></div>
+    </div>
+
+    <div class="letter-body">
+
+      I hope this is going to be your <span class="hl">best birthday ever</span> in your life.<br><br>
+
+      You get all the happiness you deserve. <span class="hl">You deserve the whole world.</span><br><br>
+
+      Now you are <span class="gold">18</span> — now you are grown up — and I am so, so happy.<br><br>
+
+      When I met you… that was the day you were born. Yes — 2 years later, on
+      <span class="hl">31 May 2024</span> — the day we met —
+      <span class="hl">the best day of my life.</span><br><br>
+
+      You always used to say that I am your birthday gift sent by God…
+      but I think <span class="hl">you are the one.</span><br><br>
+
+      You are the <span class="hl">best person I have ever met.</span>
+      You are so pure, so kind, so innocent —
+      <span class="hl">just like an angel.</span><br><br>
+
+      <span class="hl">You are my sun.</span>
+      You came as a light into my world full of darkness.
+      You gave me a reason for living.<br><br>
+
+      And now I want to be <em>your</em> sun.
+      I want to give you <span class="hl">all the happiness.</span><br><br>
+
+      Kamal, <span class="hl">I love you so much</span>
+      and I always want to love you.
+      I know I am not perfect but I want to be perfect <span class="hl">for you.</span><br><br>
+
+      I am <span class="hl">never going to give up on you</span> —
+      no matter what.<br><br>
+
+      <strong style="color:var(--deep);">I love you so much, my love. 💖</strong>
+
+    </div>
+
+    <div class="letter-sign">
+      Happy Birthday Kamal 🌹
+      <small>Forever &amp; Always Yours 💕</small>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════ -->
+<script>
+/* ── BALLOONS ── */
+(function(){
+  const colors = ['#ff6baa','#ff85b3','#ffb3d1','#ff3d85','#ffa0c8','#f5c842','#ff7eb3','#ffc4e0','#ffda6b'];
+  const wrap = document.getElementById('balloons');
+  for(let i = 0; i < 16; i++){
+    const b = document.createElement('div');
+    b.className = 'balloon';
+    const clr = colors[i % colors.length];
+    b.style.cssText = `
+      left:${2 + Math.random()*93}%;
+      bottom:${5 + Math.random()*70}%;
+      background:${clr};
+      --bclr:${clr};
+      --spd:${3 + Math.random()*3.5}s;
+      animation-delay:${Math.random()*4}s;
+      width:${44+Math.random()*18}px;
+      height:${54+Math.random()*22}px;
+    `;
+    wrap.appendChild(b);
+  }
+})();
+
+/* ── CONFETTI BURST ── */
+function confettiBurst(cx, cy){
+  const cols = ['#ff6baa','#ff3d85','#f5c842','#ffb3d1','#a3f7bf','#b0e0ff','#fff','#ffd700'];
+  for(let i = 0; i < 90; i++){
+    const c = document.createElement('div');
+    c.className = 'conf';
+    const ang  = Math.random() * 360;
+    const dist = 120 + Math.random() * 340;
+    const rad  = ang * Math.PI / 180;
+    c.style.cssText = `
+      left:${cx}px; top:${cy}px;
+      background:${cols[Math.floor(Math.random()*cols.length)]};
+      --cx:${Math.cos(rad)*dist}px;
+      --cy:${Math.sin(rad)*dist - 220}px;
+      --cd:${.7 + Math.random()*1.2}s;
+      animation-delay:${Math.random()*.35}s;
+    `;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 2600);
+  }
+}
+
+/* ── PETAL RAIN ── */
+function petalRain(){
+  const chars = ['🌸','🌺','💮','🌷','💖','✨','🌹','💗','🌼'];
+  for(let i = 0; i < 28; i++){
+    setTimeout(() => {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.textContent = chars[Math.floor(Math.random()*chars.length)];
+      p.style.cssText = `
+        left:${Math.random()*100}%;
+        --pd:${2.5 + Math.random()*3}s;
+        --px:${(Math.random()-.5)*120}px;
+        animation-delay:${Math.random()*.6}s;
+        font-size:${.8+Math.random()*.9}rem;
+      `;
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 6000);
+    }, i * 90);
+  }
+}
+
+/* ── SPARKLES ── */
+function sparkles(){
+  const chars = ['✨','⭐','💫','🌟','💖'];
+  for(let i = 0; i < 16; i++){
+    setTimeout(() => {
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      s.textContent = chars[Math.floor(Math.random()*chars.length)];
+      s.style.cssText = `
+        left:${8+Math.random()*84}%;
+        top:${8+Math.random()*84}%;
+        animation-delay:${Math.random()*.5}s;
+        font-size:${.9+Math.random()*.9}rem;
+      `;
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 2000);
+    }, i * 80);
+  }
+}
+
+/* ── PAGE TRANSITIONS ── */
+function goTo(fromId, toId){
+  const from = document.getElementById(fromId);
+  const to   = document.getElementById(toId);
+
+  from.classList.add('exit');
+  from.classList.remove('active');
+  setTimeout(() => {
+    from.classList.add('hidden');
+    from.classList.remove('exit');
+
+    to.classList.remove('hidden');
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      to.classList.add('active');
+    }));
+  }, 500);
+}
+
+/* ── BLOW BUTTON ── */
+document.getElementById('blowBtn').addEventListener('click', function(){
+  this.disabled = true;
+
+  // blow out each flame with stagger
+  ['f1','f2','f3'].forEach((id, i) => {
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      el.classList.add('blown');
+    }, i * 140);
+  });
+
+  // confetti from center
+  const rect = this.getBoundingClientRect();
+  setTimeout(() => confettiBurst(rect.left + rect.width/2, rect.top), 200);
+  setTimeout(() => sparkles(), 300);
+
+  // navigate to page 2
+  setTimeout(() => goTo('page1','page2'), 1400);
+});
+
+/* ── OPEN GIFT BUTTON ── */
+document.getElementById('openBtn').addEventListener('click', function(){
+  this.disabled = true;
+
+  // lift lid
+  document.getElementById('giftLidG').classList.add('open');
+
+  // petals
+  setTimeout(() => petalRain(), 300);
+  setTimeout(() => sparkles(), 500);
+
+  // navigate to page 3
+  setTimeout(() => goTo('page2','page3'), 1000);
+});
+
+/* ── AUTO CONFETTI on load ── */
+setTimeout(() => {
+  confettiBurst(window.innerWidth/2, window.innerHeight/2);
+  sparkles();
+}, 1000);
+</script>
+
+</body>
+</html>
